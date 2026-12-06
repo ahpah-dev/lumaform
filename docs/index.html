@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumaform — Native Rust Creative Studio for Video, Motion, Design &amp; Color</title>
+  <meta name="description" content="Lumaform is a public-domain native Rust creative studio for video editing, vector design, cel animation, motion graphics, color grading, and photo editing—with hardware MP4 export, zero FFmpeg, and built-in AI agent (MCP) control." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="4" y="4" width="56" height="56" rx="14" fill="#71e3e8"/>
+          <g transform="translate(32 32) scale(2.56)" fill="none" stroke="#101216" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="-6,4 -2,-5 2.1,0.7 6,-4"/>
+            <polyline points="-3,5 0,2 3,5 6,2"/>
+          </g>
+        </svg>
+        <span>Lumaform</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#workspaces">Workspaces</a>
+        <a href="#performance">Performance</a>
+        <a href="#agents">AI Agents</a>
+        <a href="#formats">Formats</a>
+        <a href="#shortcuts">Shortcuts</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-secondary" href="https://github.com/ahpah-dev/lumaform/blob/main/LICENSE" target="_blank" rel="noopener">The Unlicense</a>
+        <a class="btn btn-primary" href="https://github.com/ahpah-dev/lumaform" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow-row">
+          <span class="pill pill-accent"><span class="dot"></span>Public Domain · The Unlicense</span>
+          <span class="pill">Native Rust · Zero FFmpeg</span>
+          <span class="pill pill-purple">Built-in MCP for AI Agents</span>
+        </div>
+
+        <h1>Cut, design, animate, and grade — <em>at native speed.</em></h1>
+        <p class="hero-sub">
+          Lumaform unites NLE video editing, vector Bezier design, frame-by-frame cel animation,
+          After Effects-style motion, kinetic typography, and cinema color grading into one fast,
+          unencumbered Rust application.
+        </p>
+
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="https://github.com/ahpah-dev/lumaform" target="_blank" rel="noopener">Get Lumaform on GitHub</a>
+          <a class="btn btn-secondary btn-lg" href="#workspaces">Explore 7 Workspaces</a>
+        </div>
+
+        <div class="cmd-bar">
+          <span class="prompt">$</span>
+          <code>git clone https://github.com/ahpah-dev/lumaform &amp;&amp; cd lumaform &amp;&amp; cargo run --release</code>
+          <button id="copy-cmd" class="copy-btn" data-cmd="git clone https://github.com/ahpah-dev/lumaform && cd lumaform && cargo run --release">Copy</button>
+        </div>
+
+        <!-- Interactive Studio Preview -->
+        <div class="studio-shell" aria-label="Interactive Lumaform Studio Preview">
+          <div class="studio-chrome">
+            <div class="chrome-left">
+              <svg width="20" height="20" viewBox="0 0 64 64" aria-hidden="true">
+                <rect x="4" y="4" width="56" height="56" rx="14" fill="#71e3e8"/>
+                <g transform="translate(32 32) scale(2.56)" fill="none" stroke="#101216" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="-6,4 -2,-5 2.1,0.7 6,-4"/>
+                  <polyline points="-3,5 0,2 3,5 6,2"/>
+                </g>
+              </svg>
+              <span class="chrome-title">Lumaform</span>
+              <span class="chrome-project">North Coast · 1920×1080 · 30 fps</span>
+            </div>
+
+            <div class="workspace-tabs" role="tablist" aria-label="Studio Workspaces">
+              <button class="ws-tab active" data-ws="edit" role="tab">Edit</button>
+              <button class="ws-tab" data-ws="design" role="tab">Design</button>
+              <button class="ws-tab" data-ws="animate" role="tab">Animate</button>
+              <button class="ws-tab" data-ws="motion" role="tab">Motion</button>
+              <button class="ws-tab" data-ws="text" role="tab">Text</button>
+              <button class="ws-tab" data-ws="color" role="tab">Color</button>
+              <button class="ws-tab" data-ws="photo" role="tab">Photo</button>
+            </div>
+
+            <div class="chrome-right">
+              <span class="chip-ai">AI Agents</span>
+              <span class="chip-export">Export MP4</span>
+            </div>
+          </div>
+
+          <div class="studio-body">
+            <!-- Media Bin -->
+            <aside class="studio-bin">
+              <div class="panel-head">
+                <span>Media</span>
+                <span class="panel-sub">04 Assets</span>
+              </div>
+              <div class="asset-grid">
+                <button class="asset-card active" data-src="assets/coast.jpg" title="Preview Atlantic Breakers">
+                  <img class="asset-thumb" src="assets/coast.jpg" alt="Atlantic Breakers aerial coastline" />
+                  <div class="asset-meta">
+                    <div class="asset-name">Atlantic Breakers</div>
+                    <div class="asset-tag"><span>VIDEO</span><span>0:10</span></div>
+                  </div>
+                </button>
+                <button class="asset-card" data-src="assets/basalt.jpg" title="Preview Basalt Cliffs">
+                  <img class="asset-thumb" src="assets/basalt.jpg" alt="Basalt Cliffs aerial shot" />
+                  <div class="asset-meta">
+                    <div class="asset-name">Basalt Cliffs</div>
+                    <div class="asset-tag"><span>VIDEO</span><span>0:08</span></div>
+                  </div>
+                </button>
+                <button class="asset-card" data-src="auto" title="Ocean Ambience Audio">
+                  <div class="asset-wave" aria-hidden="true">
+                    <span style="height:26%"></span><span style="height:58%"></span><span style="height:78%"></span>
+                    <span style="height:44%"></span><span style="height:86%"></span><span style="height:64%"></span>
+                    <span style="height:35%"></span><span style="height:72%"></span><span style="height:52%"></span>
+                    <span style="height:30%"></span><span style="height:68%"></span><span style="height:40%"></span>
+                  </div>
+                  <div class="asset-meta">
+                    <div class="asset-name">Ocean Ambience</div>
+                    <div class="asset-tag"><span>AUDIO</span><span>0:18</span></div>
+                  </div>
+                </button>
+                <button class="asset-card" data-src="auto" title="Text Layer">
+                  <div class="asset-text-thumb">Aa</div>
+                  <div class="asset-meta">
+                    <div class="asset-name">Text Layer</div>
+                    <div class="asset-tag"><span>GRAPHIC</span><span>Title</span></div>
+                  </div>
+                </button>
+              </div>
+              <div class="drop-hint">
+                <strong>Drag to timeline</strong>
+                MP4, MOV, MKV, WebM, AVI, MP3, WAV, Images
+              </div>
+            </aside>
+
+            <!-- Program Monitor -->
+            <div class="studio-monitor">
+              <div class="monitor-head">
+                <strong>Program Monitor</strong>
+                <span id="monitor-badge" class="monitor-badge">Edit · NLE Timeline</span>
+              </div>
+              <div class="monitor-stage">
+                <div id="canvas-frame" class="canvas-frame">
+                  <img id="canvas-main" class="canvas-img" src="assets/coast.jpg" alt="Lumaform live composition preview" />
+                  <img id="canvas-before" class="canvas-img canvas-before" src="assets/coast.jpg" alt="" />
+                  <div id="compare-handle" class="compare-handle"></div>
+
+                  <!-- Title / Edit Overlay -->
+                  <div id="overlay-title" class="canvas-overlay overlay-title">
+                    <span class="kicker">ICELAND · 63°25′N</span>
+                    <h3>North Coast</h3>
+                  </div>
+
+                  <!-- Design Vector Overlay -->
+                  <div id="overlay-vector" class="canvas-overlay" style="display:none">
+                    <svg class="overlay-svg" viewBox="0 0 640 360">
+                      <path d="M120,250 C200,90 360,290 520,120" fill="none" stroke="#71e3e8" stroke-width="2.5"/>
+                      <line x1="200" y1="90" x2="120" y2="250" stroke="#b89fe9" stroke-width="1.2" stroke-dasharray="4 3"/>
+                      <line x1="360" y1="290" x2="520" y2="120" stroke="#b89fe9" stroke-width="1.2" stroke-dasharray="4 3"/>
+                      <circle cx="200" cy="90" r="4.5" fill="#b89fe9"/>
+                      <circle cx="360" cy="290" r="4.5" fill="#b89fe9"/>
+                      <rect x="115" y="245" width="10" height="10" fill="#101216" stroke="#71e3e8" stroke-width="2"/>
+                      <rect x="515" y="115" width="10" height="10" fill="#101216" stroke="#71e3e8" stroke-width="2"/>
+                    </svg>
+                  </div>
+
+                  <!-- Animate Onion Skin Overlay -->
+                  <div id="overlay-onion" class="canvas-overlay" style="display:none">
+                    <svg class="overlay-svg" viewBox="0 0 640 360">
+                      <circle cx="210" cy="190" r="34" fill="rgba(86,198,255,0.22)" stroke="#56c6ff" stroke-width="2.2" stroke-dasharray="5 3"/>
+                      <circle cx="320" cy="145" r="36" fill="rgba(113,227,232,0.34)" stroke="#71e3e8" stroke-width="3"/>
+                      <circle cx="430" cy="205" r="34" fill="rgba(105,240,168,0.22)" stroke="#69f0a8" stroke-width="2.2" stroke-dasharray="5 3"/>
+                      <path d="M180,220 Q320,75 460,235" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" stroke-dasharray="4 4"/>
+                    </svg>
+                  </div>
+
+                  <!-- Motion Path Overlay -->
+                  <div id="overlay-motion" class="canvas-overlay" style="display:none">
+                    <svg class="overlay-svg" viewBox="0 0 640 360">
+                      <path d="M90,260 C210,120 410,110 540,210" fill="none" stroke="#f5c65c" stroke-width="2" stroke-dasharray="6 5"/>
+                      <polygon points="90,253 97,260 90,267 83,260" fill="#f5c65c"/>
+                      <polygon points="315,154 322,161 315,168 308,161" fill="#71e3e8"/>
+                      <polygon points="540,203 547,210 540,217 533,210" fill="#f5c65c"/>
+                      <rect x="245" y="116" width="140" height="90" fill="none" stroke="#71e3e8" stroke-width="1.5"/>
+                      <circle cx="315" cy="161" r="6" fill="none" stroke="#f5c65c" stroke-width="1.5"/>
+                    </svg>
+                  </div>
+
+                  <!-- Photo Crop Overlay -->
+                  <div id="overlay-crop" class="canvas-overlay" style="display:none">
+                    <svg class="overlay-svg" viewBox="0 0 640 360">
+                      <rect x="64" y="36" width="512" height="288" fill="none" stroke="#71e3e8" stroke-width="2"/>
+                      <line x1="234" y1="36" x2="234" y2="324" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>
+                      <line x1="406" y1="36" x2="406" y2="324" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>
+                      <line x1="64" y1="132" x2="576" y2="132" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>
+                      <line x1="64" y1="228" x2="576" y2="228" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <div class="monitor-transport">
+                <div class="tc"><span id="tc-now">00:00:05:01</span> <span>/ 00:00:18:00</span></div>
+                <div class="transport-btns">
+                  <button id="step-start" class="t-btn" title="Go to start">⏮</button>
+                  <button id="play-btn" class="t-btn play" title="Play / Pause">▶</button>
+                  <button id="step-end" class="t-btn" title="Go to end">⏭</button>
+                </div>
+                <div class="vu-wrap">
+                  <span>48 kHz</span>
+                  <div class="vu-bars" aria-hidden="true">
+                    <div class="vu-track"><div id="vu-l" class="vu-fill"></div></div>
+                    <div class="vu-track"><div id="vu-r" class="vu-fill"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Inspector -->
+            <aside class="studio-inspector">
+              <div class="panel-head">
+                <span>Inspector</span>
+                <span class="panel-sub">Interactive</span>
+              </div>
+              <div class="ctrl-group">
+                <label class="ctrl-row">
+                  <span>Exposure</span>
+                  <input id="sl-exp" type="range" min="-1.5" max="1.5" step="0.1" value="0.0" />
+                  <span id="val-exp" class="ctrl-val">+0.0</span>
+                </label>
+                <label class="ctrl-row">
+                  <span>Contrast</span>
+                  <input id="sl-con" type="range" min="60" max="160" step="1" value="100" />
+                  <span id="val-con" class="ctrl-val">100%</span>
+                </label>
+                <label class="ctrl-row">
+                  <span>Saturation</span>
+                  <input id="sl-sat" type="range" min="0" max="180" step="1" value="100" />
+                  <span id="val-sat" class="ctrl-val">100%</span>
+                </label>
+                <label id="wipe-row" class="ctrl-row" style="display:none">
+                  <span>Compare</span>
+                  <input id="sl-wipe" type="range" min="5" max="95" step="1" value="50" />
+                  <span id="val-wipe" class="ctrl-val">50%</span>
+                </label>
+              </div>
+              <div class="ws-note">
+                <strong id="ws-note-title">Edit Workspace</strong>
+                <span id="ws-note-desc">Premiere-style multi-track editing: instant drag-to-timeline, smart split (S), razor blade (C), ripple delete, speed ramps, and live audio mixing.</span>
+              </div>
+            </aside>
+          </div>
+
+          <!-- Interactive Timeline -->
+          <div class="studio-timeline">
+            <div class="tl-bar">
+              <div class="tl-bar-left">
+                <strong>Timeline</strong>
+                <span class="tl-badge">Main sequence</span>
+              </div>
+              <span class="tl-hint">Click or drag anywhere on the tracks to scrub · Press ▶ to preview the cut</span>
+            </div>
+            <div id="tl-tracks" class="tl-tracks">
+              <div class="tl-ruler">
+                <span>00:00</span><span>00:04</span><span>00:09</span><span>00:13</span><span>00:18</span>
+              </div>
+              <div class="tl-row">
+                <div class="tl-label">Graphics</div>
+                <div class="tl-lane">
+                  <div class="tl-clip gfx" style="left:6%; width:42%;"><span>North Coast Title</span><span>Fade</span></div>
+                </div>
+              </div>
+              <div class="tl-row">
+                <div class="tl-label">Footage</div>
+                <div class="tl-lane">
+                  <div class="tl-clip video" style="left:0%; width:53%;"><span>Atlantic Breakers.mp4</span><span>Dissolve ⇄</span></div>
+                  <div class="tl-clip video" style="left:53%; width:47%;"><span>Basalt Cliffs.mp4</span><span>1.0×</span></div>
+                </div>
+              </div>
+              <div class="tl-row">
+                <div class="tl-label">Audio</div>
+                <div class="tl-lane">
+                  <div class="tl-clip audio" style="left:0%; width:100%;"><span>Ocean Ambience.wav</span><span>48 kHz Stereo</span></div>
+                </div>
+              </div>
+              <div class="tl-playhead"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 Workspaces -->
+    <section id="workspaces" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Seven Integrated Workspaces</div>
+          <h2>Everything from rough cut to final grade, without switching apps.</h2>
+          <p>
+            Every workspace rearranges the studio around the job at hand—while keeping all tracks,
+            keyframes, vector layers, and effects live in the same composition.
+          </p>
+        </div>
+
+        <div class="bento">
+          <article class="card span-8">
+            <div class="card-tag">01 · Edit</div>
+            <h3>Premiere-style Non-Linear Video Editing</h3>
+            <p>
+              Drag clips directly from the Media Bin onto any track with magnetic edge snapping,
+              slice instantly with Smart Split (<code>S</code>) or the Razor tool (<code>C</code>),
+              ripple delete gaps, solo tracks, adjust speed &amp; reverse playback, set work areas,
+              and drop timeline markers.
+            </p>
+            <div class="card-pills">
+              <span class="mini-pill">Drag-to-Timeline</span>
+              <span class="mini-pill">Smart Split</span>
+              <span class="mini-pill">Ripple Delete</span>
+              <span class="mini-pill">Multi-Select Box</span>
+              <span class="mini-pill">Speed &amp; Reverse</span>
+              <span class="mini-pill">Resizable Panels</span>
+            </div>
+          </article>
+
+          <article class="card span-4">
+            <div class="card-tag purple">02 · Design</div>
+            <h3>Vector &amp; Bezier Canvas</h3>
+            <p>
+              Draw sharp resolution-independent shapes and Pen Bezier paths directly over footage.
+              Edit anchors and tangent handles, dashed strokes, gradients, and alignment.
+            </p>
+            <div class="card-pills">
+              <span class="mini-pill">Pen Tool (P)</span>
+              <span class="mini-pill">Direct Select (A)</span>
+              <span class="mini-pill">Gradients</span>
+            </div>
+          </article>
+
+          <article class="card span-4">
+            <div class="card-tag emerald">03 · Animate</div>
+            <h3>Frame-by-Frame Cel Drawing</h3>
+            <p>
+              Sketch directly on the composition with Brush (<code>B</code>) and Eraser (<code>E</code>),
+              manage cel keyframes on a live filmstrip (<code>F6</code>/<code>F7</code>), and preview
+              adjacent frames with cyan/emerald Onion Skinning.
+            </p>
+            <div class="card-pills">
+              <span class="mini-pill">Onion Skinning</span>
+              <span class="mini-pill">Cel Filmstrip</span>
+              <span class="mini-pill">Flip &amp; Duplicate</span>
+            </div>
+          </article>
+
+          <article class="card span-4">
+            <div class="card-tag amber">04 · Motion</div>
+            <h3>After Effects-style Compositing</h3>
+            <p>
+              Animate transforms with draggable timeline keyframes, interactive canvas handles,
+              custom easing curves, layer parenting, Null Objects, Adjustment Layers, procedural
+              expressions (Wiggle, Spin, Float, LoopOut), and 17 draggable transitions.
+            </p>
+            <div class="card-pills">
+              <span class="mini-pill">17 Transitions</span>
+              <span class="mini-pill">Expressions</span>
+              <span class="mini-pill">Parenting</span>
+            </div>
+          </article>
+
+          <article class="card span-4">
+            <div class="card-tag purple">05 · Text</div>
+            <h3>Kinetic Titles &amp; Subtitles</h3>
+            <p>
+              Start from 6 title presets with variable Inter and Playfair Display weights (100–900),
+              10 animated entrances &amp; exits, and full SubRip (<code>.srt</code>) and WebVTT
+              (<code>.vtt</code>) subtitle import/export.
+            </p>
+            <div class="card-pills">
+              <span class="mini-pill">Variable Fonts</span>
+              <span class="mini-pill">Typewriter &amp; Wave</span>
+              <span class="mini-pill">SRT / VTT</span>
+            </div>
+          </article>
+
+          <article class="card span-6">
+            <div class="card-tag">06 · Color</div>
+            <h3>Cinema Color Grading, LUTs &amp; Chroma Key</h3>
+            <p>
+              Shape footage with exposure, contrast, saturation, temperature, 5-point tone curves,
+              shadow/midtone/highlight tints, 12 curated color looks, green-screen chroma key with
+              spill suppression, feathered rectangle/ellipse masks, bloom, grain, RGB split, and
+              10 blend modes.
+            </p>
+            <div class="card-pills">
+              <span class="mini-pill">12 Cinema Looks</span>
+              <span class="mini-pill">5-Point Tone Curve</span>
+              <span class="mini-pill">Chroma Key</span>
+              <span class="mini-pill">Feathered Masks</span>
+            </div>
+          </article>
+
+          <article class="card span-6">
+            <div class="card-tag emerald">07 · Photo &amp; Audio</div>
+            <h3>Still Editing &amp; Built-In Audio Rack</h3>
+            <p>
+              Crop, rotate, grade, compare Before/After with one click, and export PNG/JPEG stills.
+              Every audio clip gets volume, fade-in/out, EQ/compressor FX, built-in synthesized SFX,
+              and a live 48 kHz stereo mixer.
+            </p>
+            <div class="card-pills">
+              <span class="mini-pill">Before/After Eye</span>
+              <span class="mini-pill">Built-In SFX</span>
+              <span class="mini-pill">48 kHz Mixer</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Performance -->
+    <section id="performance" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Native Rust Engine</div>
+          <h2>Engineered to stay snappy — with zero FFmpeg bloat.</h2>
+          <p>
+            No Electron shell, no external FFmpeg install, no waiting minutes to import a clip.
+            Lumaform talks directly to native OS graphics, audio, and hardware media pipelines.
+          </p>
+        </div>
+
+        <div class="perf-grid">
+          <div class="metric-card">
+            <div class="metric-value">&lt;150 ms</div>
+            <div class="metric-label">Instant Clip Import</div>
+            <p class="metric-desc">Streams video on demand via Windows Media Foundation—decoding only frame 0 upfront while audio loads in the background.</p>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">20 Frames</div>
+            <div class="metric-label">Lookahead Prefetch</div>
+            <p class="metric-desc">Background decoder continuously prefetches ahead into a 192 MiB resolution-aware LRU frame cache.</p>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">0 ms Block</div>
+            <div class="metric-label">Off-Thread Rendering</div>
+            <p class="metric-desc">A latest-wins background render worker keeps UI, scrubbing, and sliders responsive while compositing in parallel across CPU cores.</p>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">H.264 MP4</div>
+            <div class="metric-label">Hardware Export</div>
+            <p class="metric-desc">Native NV12 → H.264 Main + 192 kbps AAC-LC MP4 encoding via <code>IMFSinkWriter</code>, plus AVI, GIF, PNG, JPEG, and SRT.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Agents -->
+    <section id="agents" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">AI-Native Video Studio</div>
+          <h2>One-click MCP connection for your coding agents.</h2>
+          <p>
+            Open <strong>File → Connect AI Agents…</strong> to register <code>lumaform-agent</code>
+            with Claude Code, Codex, Antigravity, Cursor, OpenCode, or Pi. Agents can assemble clips,
+            style titles, apply effects, inspect rendered frames, and export MP4s—while the open
+            editor reloads changes live with full <code>Ctrl+Z</code> undo.
+          </p>
+        </div>
+
+        <div class="agent-panel">
+          <div>
+            <span class="pill pill-accent">Model Context Protocol + CLI</span>
+            <h3 style="margin-top:14px; font-size:1.35rem;">Let agents edit your timeline</h3>
+            <p style="color:var(--secondary); margin-top:8px; font-size:0.92rem;">
+              Select your agent to see what Lumaform's one-click installer writes (preserving existing
+              settings with automatic <code>*.lumaform.bak</code> backups):
+            </p>
+            <div class="agent-tabs" role="tablist">
+              <button class="agent-tab active" data-agent="claude">Claude Code</button>
+              <button class="agent-tab" data-agent="codex">Codex</button>
+              <button class="agent-tab" data-agent="antigravity">Antigravity</button>
+              <button class="agent-tab" data-agent="cursor">Cursor</button>
+              <button class="agent-tab" data-agent="opencode">OpenCode</button>
+              <button class="agent-tab" data-agent="pi">Pi</button>
+            </div>
+            <p style="font-size:0.84rem; color:var(--muted);">
+              Includes built-in tools: <code>add_media</code>, <code>add_layer</code>, <code>add_subtitles</code>,
+              <code>patch_clip</code>, <code>split_clip</code>, <code>render_frame</code>, and <code>export</code>.
+            </p>
+          </div>
+
+          <div class="code-box">
+            <div class="code-head">
+              <span id="agent-file">~/.claude.json</span>
+              <span id="agent-method">MCP Server (stdio)</span>
+            </div>
+            <pre><code id="agent-code"></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formats & Shortcuts -->
+    <section id="formats" class="section">
+      <div class="container">
+        <div class="two-col">
+          <div class="card">
+            <div class="card-tag">Media Support</div>
+            <h3>Formats In &amp; Out</h3>
+            <div class="format-list">
+              <div class="format-item">
+                <strong>Video Import</strong>
+                <span>MP4 · M4V · MOV · MKV · WebM · AVI · WMV · MPG/MPEG · TS/M2TS · 3GP (H.264, HEVC, VP9, AV1, MJPEG)</span>
+              </div>
+              <div class="format-item">
+                <strong>Audio Import</strong>
+                <span>WAV · MP3 · M4A · AAC · FLAC · OGG · Opus · WMA (automatic multi-channel stereo downmix)</span>
+              </div>
+              <div class="format-item">
+                <strong>Images &amp; Subtitles</strong>
+                <span>PNG · JPEG · WebP · BMP · TIFF · Animated GIF · SubRip (.srt) · WebVTT (.vtt)</span>
+              </div>
+              <div class="format-item">
+                <strong>Export Formats</strong>
+                <span>H.264 + AAC MP4 · Motion JPEG AVI + 48 kHz PCM · Animated GIF · PNG · JPEG · SubRip SRT</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="shortcuts" class="card">
+            <div class="card-tag purple">Muscle Memory</div>
+            <h3>Essential Shortcuts</h3>
+            <div class="shortcut-grid">
+              <div class="sc-row"><span>Play / Pause</span><kbd>Space</kbd></div>
+              <div class="sc-row"><span>Command Palette</span><kbd>Ctrl+K</kbd></div>
+              <div class="sc-row"><span>Smart Split</span><kbd>S</kbd></div>
+              <div class="sc-row"><span>Import Media</span><kbd>Ctrl+I</kbd></div>
+              <div class="sc-row"><span>Select / Razor</span><kbd>V / C</kbd></div>
+              <div class="sc-row"><span>Pen / Brush</span><kbd>P / B</kbd></div>
+              <div class="sc-row"><span>Toggle Keyframe</span><kbd>K</kbd></div>
+              <div class="sc-row"><span>Cross Dissolve</span><kbd>Shift+D</kbd></div>
+              <div class="sc-row"><span>Cel Key / Blank</span><kbd>F6 / F7</kbd></div>
+              <div class="sc-row"><span>Ripple Delete</span><kbd>Shift+Del</kbd></div>
+              <div class="sc-row"><span>Duplicate Clip</span><kbd>Ctrl+D</kbd></div>
+              <div class="sc-row"><span>Shortcuts Guide</span><kbd>F1</kbd></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Public Domain CTA -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-box">
+          <div class="eyebrow-row" style="margin-bottom:16px">
+            <span class="pill pill-accent">The Unlicense · Public Domain</span>
+          </div>
+          <h2>Yours to use, fork, study, or ship — forever.</h2>
+          <p>
+            Lumaform is released into the public domain under The Unlicense. No subscriptions,
+            no telemetry, no watermarks, and no copyright restrictions on the codebase.
+          </p>
+          <div class="hero-cta" style="margin-bottom:0">
+            <a class="btn btn-primary btn-lg" href="https://github.com/ahpah-dev/lumaform" target="_blank" rel="noopener">View Source on GitHub</a>
+            <a class="btn btn-secondary btn-lg" href="https://github.com/ahpah-dev/lumaform/blob/main/LICENSE" target="_blank" rel="noopener">Read The Unlicense</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="brand" style="font-size:0.95rem">
+        <svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="4" y="4" width="56" height="56" rx="14" fill="#71e3e8"/>
+          <g transform="translate(32 32) scale(2.56)" fill="none" stroke="#101216" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="-6,4 -2,-5 2.1,0.7 6,-4"/>
+            <polyline points="-3,5 0,2 3,5 6,2"/>
+          </g>
+        </svg>
+        <span>Lumaform</span>
+      </div>
+      <div>Released into the public domain under <a href="https://unlicense.org/" target="_blank" rel="noopener" style="color:var(--accent)">The Unlicense</a>.</div>
+      <div class="footer-links">
+        <a href="https://github.com/ahpah-dev/lumaform" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/ahpah-dev/lumaform/issues" target="_blank" rel="noopener">Issues</a>
+        <a href="https://github.com/ahpah-dev/lumaform/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
